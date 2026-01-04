@@ -17,7 +17,7 @@ all while preserving privacy and local control.
 
 ## Documentation
 - [Architecture Overview](Architecture)
-- [Camera Workers](Camera-Workers)
-- [Incidents & Escalation](Incidents-and-Escalation)
-- [Admin & Audit](Admin-and-Audit)
+- [Camera Workers](Camera%20Workers)
+- [Incidents & Escalation](Incidents%20%26%20Escalation)
+- [Admin & Audit](Admin%20%26%20Audit)
 - [Roadmap](Roadmap)
