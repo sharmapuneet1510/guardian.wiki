@@ -1,5 +1,3 @@
-# Incidents & Escalation
-
 GUARDIAN is incident-driven, not alert-driven.
 
 ## Flow
