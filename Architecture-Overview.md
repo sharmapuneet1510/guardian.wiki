@@ -5,7 +5,7 @@ GUARDIAN follows a layered, event-driven architecture.
 ```mermaid
 flowchart LR
     subgraph Ingestion
-        CW[Camera Worker(s)]
+        CW[Camera Worker]
     end
 
     subgraph Vision
