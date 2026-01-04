@@ -44,3 +44,4 @@ flowchart TB
     Manager --> Worker1
     Manager --> Worker2
     Manager --> WorkerN
+```
