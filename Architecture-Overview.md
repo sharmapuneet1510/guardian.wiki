@@ -1,34 +1,37 @@
-GUARDIAN follows a **layered, event-driven architecture**.
+# Architecture Overview
+
+GUARDIAN follows a layered, event-driven architecture.
 
 ```mermaid
 flowchart LR
     subgraph Ingestion
-      CW[Camera Worker(s)]
+        CW[Camera Worker(s)]
     end
 
     subgraph Vision
-      VP[Vision Pipeline\n(face/object/activity/emotion/tracking)]
+        VP[Vision Pipeline]
     end
 
     subgraph Application
-      EB[Event Bus / Dispatcher]
-      IM[Incident Manager]
-      EE[Escalation Engine]
-      IR[Identity Resolver]
-      AL[Audit Logger]
+        EB[Event Dispatcher]
+        IM[Incident Manager]
+        EE[Escalation Engine]
+        IR[Identity Resolver]
+        AL[Audit Logger]
     end
 
     subgraph UI
-      UIX[Dashboard / Admin / Incident Panel]
+        UIX[Dashboard / Admin / Incidents]
     end
 
     subgraph Storage
-      ST[(Local Storage\nEvents/Incidents/Audit/Media/Config)]
+        ST[(Local Storage)]
     end
 
     CW --> VP --> EB
     EB --> IM --> EE
     EB --> IR
+
     IM --> ST
     EB --> ST
     EE --> ST
