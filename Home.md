@@ -1,23 +1,27 @@
-# GUARDIAN
+# 🛡️ GUARDIAN
 
-GUARDIAN is a local-first, AI-powered multi-camera safety monitoring platform
-designed for caregiver and building safety use cases.
+**Local-First Safety Intelligence Platform**
 
-It transforms live camera feeds into structured events and incidents,
-supports escalation workflows, and maintains full auditability —
-all while preserving privacy and local control.
+GUARDIAN is an AI-powered, multi-camera safety monitoring system designed to protect people and spaces while preserving privacy, accountability, and human control.
 
-## Key Capabilities
-- Multi-camera monitoring (USB / RTSP / IP)
-- AI-based detection of people, activity, and risks
-- Incident-driven workflows (not noisy alerts)
-- Configurable escalation with sound and routing
-- Full audit trail and role-based access
-- Privacy-first design with optional recording
+Unlike traditional CCTV or noisy alert systems, GUARDIAN transforms raw camera signals into **structured incidents**, complete with escalation workflows and audit trails.
 
-## Documentation
-- [Architecture Overview](Architecture)
+---
+
+## What GUARDIAN Does
+- Monitors multiple cameras simultaneously
+- Understands people, activities, and risks
+- Creates incidents (not just alerts)
+- Escalates when humans don’t respond
+- Remembers who acted — and who didn’t
+- Runs locally by default
+
+---
+
+## Quick Navigation
+- [About & Vision](About%20and%20Vision)
+- [Architecture Overview](Architecture%20Overview)
 - [Camera Workers](Camera%20Workers)
-- [Incidents & Escalation](Incidents%20%26%20Escalation)
-- [Admin & Audit](Admin%20%26%20Audit)
-- [Roadmap](Roadmap)
+- [Multi-Camera Grid](Multi%20Camera%20Grid)
+- [Incidents & Escalation](Incidents%20and%20Escalation)
+- [Admin & Audit](Admin%20and%20Audit)
