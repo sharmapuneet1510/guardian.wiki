@@ -1,5 +1,3 @@
-# Admin & Audit
-
 GUARDIAN provides full accountability for all critical actions.
 
 ## Admin Capabilities
