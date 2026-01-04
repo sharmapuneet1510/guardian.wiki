@@ -43,3 +43,30 @@ flowchart LR
     UIX <--> IR
     UIX --> AL
  ```
+
+Architectural Guarantees
+- One camera failure never crashes the system
+	•	All state transitions are auditable
+	•	UI never owns business logic
+
+---
+
+## ===============================
+## 🎥 CAMERA WORKERS
+## ===============================
+
+```md
+# Camera Workers
+
+Each camera runs inside its own isolated worker process.
+
+```mermaid
+flowchart TB
+    CM[Camera Manager] --> W1[Camera Worker 1]
+    CM --> W2[Camera Worker 2]
+    CM --> WN[Camera Worker N]
+
+    W1 --> EB[Event Dispatcher]
+    W2 --> EB
+    WN --> EB
+ ```
