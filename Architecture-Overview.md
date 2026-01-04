@@ -1,47 +1,41 @@
-# Architecture Overview
-
 GUARDIAN follows a **layered, event-driven architecture**.
 
 ```mermaid
 flowchart LR
-    Camera --> Vision
-    Vision --> Events
-    Events --> Incidents
-    Incidents --> Escalation
-    Escalation --> UI
-    UI --> Audit
-    Incidents --> Storage
-```
-# Identity & People Search
+    subgraph Ingestion
+      CW[Camera Worker(s)]
+    end
 
-GUARDIAN remembers people across time.
+    subgraph Vision
+      VP[Vision Pipeline\n(face/object/activity/emotion/tracking)]
+    end
 
----
+    subgraph Application
+      EB[Event Bus / Dispatcher]
+      IM[Incident Manager]
+      EE[Escalation Engine]
+      IR[Identity Resolver]
+      AL[Audit Logger]
+    end
 
-## Identity Resolution
-- Unknown people get temporary IDs
-- Once registered, history is relabeled
-- Original data is never destroyed
+    subgraph UI
+      UIX[Dashboard / Admin / Incident Panel]
+    end
 
----
+    subgraph Storage
+      ST[(Local Storage\nEvents/Incidents/Audit/Media/Config)]
+    end
 
-## Search Capabilities
-- Last seen location
-- Camera history
-- Incident involvement
+    CW --> VP --> EB
+    EB --> IM --> EE
+    EB --> IR
+    IM --> ST
+    EB --> ST
+    EE --> ST
+    IR --> ST
+    AL --> ST
 
----
-
-# 🎥 Camera Workers
-
-```md
-# Camera Workers
-
-Each camera runs inside its own **worker process**.
-
-```mermaid
-flowchart TB
-    Manager --> Worker1
-    Manager --> Worker2
-    Manager --> WorkerN
-```
+    UIX <--> IM
+    UIX <--> EE
+    UIX <--> IR
+    UIX --> AL
