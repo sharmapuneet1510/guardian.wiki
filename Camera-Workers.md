@@ -1,5 +1,3 @@
-# Camera Workers
-
 Each camera in GUARDIAN runs in an isolated worker to ensure
 fault tolerance, restartability, and performance isolation.
 
